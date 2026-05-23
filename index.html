@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Adventures of Star</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@400;700&family=Caveat:wght@700&display=swap');
+        :root {
+            --cosmic-blue: #4fc3f7;
+            --cosmic-purple: #bb86fc;
+            --cosmic-pink: #ff6b6b;
+            --cosmic-gold: #ffd700;
+            --text-light: #e0e0e0;
+            --text-medium: #b0b0b0;
+        }
+        body {
+            font-family: 'Cinzel', serif;
+            line-height: 1.9;
+            color: var(--text-light);
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 60px 100px;
+            background: #05050a;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background:
+                linear-gradient(90deg, #05050a 0%, transparent 100%),
+                linear-gradient(45deg,
+                    transparent 0%,
+                    #ffffff10 10%,
+                    #4fc3f720 20%,
+                    #bb86fc20 30%,
+                    transparent 40%,
+                    transparent 60%,
+                    #ffffff10 70%,
+                    #4fc3f720 80%,
+                    transparent 90%
+                );
+            z-index: -1;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background:
+                linear-gradient(270deg, #05050a 0%, transparent 100%),
+                linear-gradient(-45deg,
+                    transparent 0%,
+                    #ffffff10 10%,
+                    #ff6b6b20 20%,
+                    #ffd70020 30%,
+                    transparent 40%,
+                    transparent 60%,
+                    #ffffff10 70%,
+                    #bb86fc20 80%,
+                    transparent 90%
+                );
+            z-index: -1;
+        }
+        .cosmic-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,.5), transparent),
+                radial-gradient(1px 1px at 90px 40px, #eee, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,.4), transparent),
+                radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: sparkle 20s linear infinite;
+        }
+        @keyframes sparkle {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+        .title-page {
+            text-align: center;
+            padding: 100px 0;
+            page-break-after: always;
+            position: relative;
+        }
+        .title-page h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            color: var(--cosmic-blue);
+            margin: 0;
+            line-height: 1.1;
+            text-shadow:
+                0 0 10px var(--cosmic-blue),
+                0 0 20px var(--cosmic-blue),
+                0 0 40px var(--cosmic-blue);
+            letter-spacing: 3px;
+            font-weight: 900;
+        }
+        .title-page .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6em;
+            color: var(--cosmic-purple);
+            margin-top: 20px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+        .title-page .author {
+            font-family: 'Caveat', cursive;
+            font-style: italic;
+            font-size: 1.5em;
+            color: var(--cosmic-gold);
+            margin-top: 60px;
+            text-shadow: 0 0 10px var(--cosmic-gold);
+        }
+        .cover-image {
+            width: 100%;
+            max-width: 550px;
+            border: 4px solid var(--cosmic-blue);
+            border-radius: 20px;
+            box-shadow:
+                0 0 30px var(--cosmic-blue),
+                0 0 60px var(--cosmic-blue),
+                inset 0 0 30px rgba(79, 195, 247, 0.1);
+            margin: 40px auto;
+            display: block;
+        }
+        .chapter { page-break-before: always; margin-top: 80px; }
+        .chapter-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            color: var(--cosmic-purple);
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--cosmic-blue);
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 0 15px var(--cosmic-purple);
+        }
+        .chapter::before {
+            content: "✦✦✦";
+            display: block;
+            text-align: center;
+            color: var(--cosmic-blue);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+        .drop-cap {
+            float: left;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5em;
+            line-height: 0.7;
+            color: var(--cosmic-gold);
+            margin: 0 15px 0 0;
+            text-shadow: 0 0 10px var(--cosmic-gold), 0 0 20px var(--cosmic-gold);
+            font-weight: 900;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, #1a237e90 0%, #4fc3f790 50%, #bb86fc90 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-style: italic;
+            text-align: center;
+            border: 2px solid rgba(79, 195, 247, 0.5);
+            box-shadow: 0 0 30px rgba(79, 195, 247, 0.3), inset 0 0 30px rgba(255,255,255,0.1);
+        }
+        .quote-author {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 1em;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cosmic-gold);
+            letter-spacing: 1px;
+        }
+        p {
+            text-indent: 2em;
+            margin: 25px 0;
+            font-size: 1.1em;
+            line-height: 1.9;
+        }
+        .first-paragraph { text-indent: 0; }
+        .download-section {
+            text-align: center;
+            margin: 80px 0 40px 0;
+            padding: 40px;
+            background: rgba(10, 10, 10, 0.7);
+            border-radius: 15px;
+            border: 2px solid rgba(79, 195, 247, 0.3);
+            page-break-before: always;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--cosmic-purple) 0%, var(--cosmic-blue) 100%);
+            color: white;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(187, 134, 252, 0.5), 0 0 40px rgba(79, 195, 247, 0.5);
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(187, 134, 252, 0.8), 0 0 60px rgba(79, 195, 247, 0.8);
+        }
+        .support-text { font-size: 1em; color: var(--text-light); line-height: 1.8; margin: 20px 0; }
+        .game-link {
+            display: inline-block;
+            color: var(--cosmic-gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .game-link:hover { color: var(--cosmic-blue); text-shadow: 0 0 10px var(--cosmic-blue); }
+        .copyright {
+            font-size: 0.9em;
+            color: var(--text-medium);
+            text-align: center;
+            margin-top: 40px;
+            font-style: italic;
+            padding: 0 20px;
+        }
+        @media print {
+            body { background: #000 !important; padding: 0; max-width: none; }
+            body::before, body::after, .cosmic-overlay { display: none; }
+            .title-page { padding: 120px 0; }
+            .chapter { margin-top: 60px; }
+            .illustration { page-break-inside: avoid; break-inside: avoid; }
+            .download-section { display: none; }
+            p, .chapter-title, .title-page h1, .title-page .subtitle, .title-page .author {
+                color: #ccc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .quote-box {
+                background: #1a1a2e !important;
+                border-color: #444 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-overlay"></div>
+
+    <div class="title-page">
+        <h1>The Adventures of Star</h1>
+        <div class="subtitle">A Boy Who Wanted to Change the World</div>
+        <img src="https://i.imgur.com/e3wkyOE.png" class="cover-image" alt="The Adventures of Star Cover">
+        <div class="author">by Oky Bastian</div>
+        <p style="margin-top: 60px; font-size: 1.1em; color: #81d4fa;">A Cosmic Journey of Inspiration</p>
+    </div>
+
+    <div class="chapter">
+        <h1 class="chapter-title"><span class="chapter-number">Chapter 1:</span> Meet Star</h1>
+        <p class="first-paragraph"><span class="drop-cap">S</span>tar was a curious boy who loved to read. He was especially interested in reading about heroes like Nikola Tesla, Wright Brother Alfred Nobel, Madame Curie, Lise Meitner. He dreamed of one day becoming a hero himself and solving the big challenges facing humanity, like climate change and hunger.</p>
+        <p>The night sky was clear and the stars were shining bright. Star lay in the grass, staring up at the sky above. He couldn't help but wonder about the beauty of the universe and all the mysteries it held.</p>
+        <p>As he lay there, lost in thought, he heard his mother calling him. "Star! It's getting late, come inside." Star reluctantly got up and walked towards his house.</p>
+        <p>As he entered the house, his mother reminded him that he was starting 7th grade in school tomorrow. Star groaned. He wasn't looking forward to going back to school. His mother, a teacher, could tell and tried to cheer him up by telling him about all the fun and exciting things he would learn this year.</p>
+        <p>Star's father, a musician, came home just then. He didn't make a lot of money, but he loved Star more than anything. Star's father tried to boost his morale, by showing him some new music that he had composed and they played it together.</p>
+        <p>Star couldn't help but feel grateful for his loving and supportive parents. Even though they didn't have a lot of money, they always made sure he was happy. Star was an only child but he didn't feel lonely. He had his parents' love and encouragement, and that was all he needed.</p>
+        <div class="quote-box">"Money does not represent such a value as men have placed upon it. All my money has been invested into experiments with which I have made new discoveries enabling mankind to have a little easier life."<div class="quote-author">— Nikola Tesla</div></div>
+        <p>As he got ready for bed, Star couldn't shake the feeling of excitement and anticipation for the next day. He knew it would be a challenging year, but he was ready for it. He had his parents' love and support, and he was determined to make the most of it. And with that, Star drifted off to sleep, dreaming of the adventures that awaited him in 7th grade.</p>
+        <p>Star woke up the next morning, feeling refreshed and ready for a new day. As he walked to school with his father, he couldn't help but notice the cars on the road. There were so many of them, causing a traffic jam. He also saw the pollution in the air and the litter on the streets.</p>
+        <p>He turned to his father and asked, "Dad, why are there so many cars and why is there so much pollution?" His father thought for a moment before answering, "Well, Star, people need cars to get to work and school. But there are just too many cars on the road, and not enough space for them all. And the pollution, well, that's a problem caused by the cars and the factories. People need to find ways to reduce the pollution and make the world a cleaner place."</p>
+    </div>
+
+    <div class="chapter">
+        <h1 class="chapter-title"><span class="chapter-number">Chapter 2:</span> Star's Big Idea</h1>
+        <p class="first-paragraph"><span class="drop-cap">O</span>ne day, while reading a book about Star Trek, Star had a big idea. He wanted to build a world just like the one in the book, where there were replicators that could create anything humans needed. He imagined a world where everyone had enough food to eat, and where the air was clean and the water was pure.</p>
+        <p>Star was so excited about this idea that he couldn't wait to tell his friend Venus about it. So, the next day at school, he went to the library to find her. When he saw her sitting at a table with a book in front of her, he ran over and said, "Venus, I've had a great idea! I want to build a world just like the one in Star Trek, where everyone has enough food and the air is clean."</p>
+        <p>Venus looked up from her book and smiled. "That sounds like an amazing idea, Star. But, have you thought about how hard it might be to achieve something like that?"</p>
+        <p>Star nodded. "I know it won't be easy, but I'm willing to try. And I know that I can't do it alone. I'll need the help of other people who believe in this idea too."</p>
+        <p>Venus nodded. "I believe in you, Star. And I know that you can do it. But remember, it's okay to take it easy on life sometimes, and to know when to give up if things get too hard."</p>
+        <p>Star smiled. "Thanks, Venus. I'll keep that in mind. And I'll never give up on this idea, no matter how hard it gets."</p>
+        <p>Star knew that building a world like the one in Star Trek was a big dream, but he was determined to make it happen. He spent hours reading about science and engineering and learning everything he could about how to build a replicator.</p>
+        <div class="quote-box">"To go on with our situation, it's a comfortable life here. Fresh vegetables and fruit are in season all the time..."<div class="quote-author">— Gerard K. O'Neill</div></div>
+        <p>As he continued to read about science and engineering, he came across a quote by Tesla. "Money does not represent such a value as men have placed upon it. All my money has been invested into experiments with which I have made new discoveries enabling mankind to have a little easier life."</p>
+        <p>Star was inspired by Tesla's words and knew that he wanted to do something similar.</p>
+        <p>He shared the quote with Venus and they both decided to take inspiration from it.</p>
+        <p>Star was so excited about his idea that he couldn't wait to tell his parents about it.</p>
+        <p>That night, during dinner, Star brought up the subject of his big idea.</p>
+        <p>His mother looked at him skeptically. "Star, that's science fiction."</p>
+        <p>But Star was persistent. "I know it's a big dream, but I'm determined to make it happen."</p>
+        <p>His father smiled. "Son, I admire your determination, but remember to start with small steps."</p>
+        <p>Star listened to his parents and knew they were right. He could start with small steps and work towards his goal, one step at a time.</p>
+    </div>
+
+    <div class="chapter">
+        <h1 class="chapter-title"><span class="chapter-number">Chapter 3:</span> Learning to Build</h1>
+        <p class="first-paragraph"><span class="drop-cap">B</span>ut Star soon realized that creating something useful was not as easy as watching a movie. It took a lot of time and effort to learn about engineering, math, and science. He spent hours reading books and watching videos about these subjects. He also started building small projects, like a robot that could pick up trash or a wind turbine that generated electricity. Together with Venus and her parents, they spent afternoons in the park building these small projects.</p>
+        <p>As Star continued to work on his projects, he realized that he couldn't have done it without the help of his friend Venus and her parents. They were a big support for him, and he was grateful for their encouragement and guidance.</p>
+        <p>One day, as they were working on a wind turbine in the park, Star's parents came to visit. They were impressed by the work that Star and Venus had done.</p>
+        <p>Star's father said, "I'm glad to see you kids spending your time on something constructive. Keep up the good work."</p>
+        <p>Venus's mother smiled and added, "We're so proud of you two. You're learning so much and having fun at the same time."</p>
+        <div class="quote-box">"Books are a source of energy and freedom for those who thirst for knowledge."<div class="quote-author">— Mohammad Hatta</div></div>
+        <p>One day, while discussing his dream with his parents, they reminded him to stay patient and enjoy life.</p>
+        <p>"Star, we know you have big dreams and we're proud of you for working towards them," his mother said.</p>
+        <p>His father added, "It's good that you're starting small and building on your projects."</p>
+        <p>Star knew his parents were right, and he took their advice to heart. He continued to work on his projects and learn more about engineering, math, and science, all the while saving money for his future endeavors.</p>
+    </div>
+
+    <div class="chapter">
+        <h1 class="chapter-title"><span class="chapter-number">Chapter 4:</span> Making a Difference</h1>
+        <p class="first-paragraph"><span class="drop-cap">N</span>ext day in the morning, Star woke up to a clear sky and bright sunshine. He heard the birds singing as he got ready to go to school. His father was going to take him to school on his motorcycle.</p>
+        <p>As they pulled up to the school, Star's father turned off the motorcycle and they both got off. Star's father took off his helmet and looked at his son, "Son, I understand your passion for learning and wanting to make a difference. But remember, education is not just about getting a degree, it's about learning and growing as a person."</p>
+        <p>Star nodded, understanding the weight of his father's words. As they walked to the school, Star asked his father, "Dad, why do universities cost so much money? I want to learn engineering, science, and math to make something useful."</p>
+        <p>His father thought for a moment. "Well, son, higher education is expensive because it takes a lot of resources. But I believe that it's worth it for the knowledge and opportunities that it can provide."</p>
+        <p>Star still couldn't help but wonder, "Why can't higher education be free for everyone?"</p>
+        <p>His father smiled, "That's a good question, Star. And it's something that many people are working to achieve."</p>
+        <p>Before Star entered the school yard his father gave him advice "My son, I don't want you to be rich or anything. I just want you to be kind to yourself and others. Pray and try, try, try. That's all that matters."</p>
+        <p>Inspired by his father's words, Star and his group of friends, who they call the Venus Initiative, decided to take action. They began to research and explore different ways to make education more affordable and accessible.</p>
+        <p>Star and the Venus Initiative continued to work hard, making a difference in their community. Together, they built a solar-powered water pump that brought clean water to a nearby village. They also planted a vegetable garden that provided food for the community.</p>
+        <p>Star's parents were proud of their son for using his knowledge and resources to make a positive impact in the world.</p>
+        <p>Star and his friends continued their efforts. They organized workshops on solar energy, recycling, and organic farming. They also set up a library in the village.</p>
+        <p>As they continued to work on their projects, they began to see the positive impact they were having on the community. People were becoming more aware of the importance of living sustainably.</p>
+        <p>Their parents were proud of their children. They shared the quote with Star and his friends, "Books are a source of energy and freedom for those who thirst for knowledge."</p>
+        <p>Star's mother often reminded him that failure was just a part of the learning process and that it was important to keep trying.</p>
+        <p>Star and his friends continued to strive for making a change in their community, and inspire other people to do the same.</p>
+    </div>
+
+    <div class="chapter">
+        <h1 class="chapter-title"><span class="chapter-number">Chapter 5:</span> Star's Legacy</h1>
+        <p class="first-paragraph"><span class="drop-cap">S</span>tar and his friends' efforts did not go unnoticed. The community was grateful for the clean water and fresh food that they provided, and soon, more and more people started to get involved in the projects.</p>
+        <p>Star's parents were also proud of their son for making a difference in the world. They saw the impact he was making and realized that it was not just about having wealth and material things, but about using what you have to make a positive change in the world.</p>
+        <p>Star and his friends' initiative, "Venus Initiative," continued to grow and they were able to tackle even bigger projects. They built a small school for children in the village and also provided scholarships for students who couldn't afford to go to school. They also implemented sustainable farming practices and provided training to the farmers in the community.</p>
+        <p>As Star graduated from high school, he decided to study engineering in college. He knew that with his education, he could continue to make a difference and contribute to the work that he and his friends had started.</p>
+        <p>The Venus Initiative continued to grow and thrive, and Star's impact on the community was felt for many years to come. He had shown that small projects, when done with passion and dedication, could make a big difference in the world.</p>
+        <p>In addition to his environmental work, Star also had a significant impact on social justice issues. His willingness to speak out against injustice and inequality helped to raise awareness of these issues and inspired others to take action to make a change.</p>
+        <p>Star's legacy was also felt in the way that people thought about themselves and their own potential. His determination and drive to make a difference in the world showed people that they too could make a difference, no matter how small.</p>
+        <p>Overall, Star's legacy was one of hope, determination, and making a difference. His work inspired countless others to take action and make a positive impact on the world, and his legacy will continue to be felt for many years to come.</p>
+        <p>As Star graduated from university, he decided to establish a non-profit organization to continue the work of the Venus Initiative. The organization was dedicated to promoting sustainable living and renewable energy.</p>
+        <p>Star's work and vision inspired many others to take action and make a difference in their own communities. He was hailed as a leader in the field of sustainable development and his legacy lived on long after he grew up.</p>
+        <p>He was known as the boy who wanted to change the world, and he succeeded in doing just that.</p>
+        <p style="text-align: center; font-weight: bold; margin: 60px 0; font-size: 1.4em; color: var(--cosmic-gold);">✦ The End ✦</p>
+    </div>
+
+    <div class="download-section">
+        <a href="#" onclick="window.print(); return false;" class="download-btn">Download PDF</a>
+        <div class="support-text">
+            <p>📥 <strong>Free to Download & Share</strong></p>
+            <p>This book is free to download, read, and share with others.</p>
+            <p><strong>Free to share but NOT for commercial use.</strong></p>
+            <p>If you enjoyed it and would like to support the creator, feel free to make a donation.</p>
+            <p>Your support helps continue the creation of more inspiring content.</p>
+            <p>Also, check out my tiny game:</p>
+            <p><a href="https://rabbitadventure.vercel.app/" class="game-link" target="_blank">🎮 Rabbit Adventure Game - Free to Play</a></p>
+            <p><a href="https://www.paypal.com/paypalme/OkyBastian?amount=3" class="download-btn">Donate via PayPal</a></p>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Oky Bastian</p>
+            <p>All rights reserved. This work may be freely distributed for <strong>non-commercial use only</strong>.</p>
+            <p>Illustrations inspired by public domain NASA space colony artwork.</p>
+        </div>
+    </div>
+
+    <script>
+        const starsContainer = document.createElement('div');
+        starsContainer.className = 'stars';
+        starsContainer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-2';
+        document.body.appendChild(starsContainer);
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.style.cssText = `position:absolute;background:white;border-radius:50%;width:${Math.random() * 2 + 1}px;height:${Math.random() * 2 + 1}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation:twinkle 3s infinite;animation-delay:${Math.random() * 3}s;`;
+            starsContainer.appendChild(star);
+        }
+        const style = document.createElement('style');
+        style.textContent = `@keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
